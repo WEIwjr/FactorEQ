@@ -1,5 +1,10 @@
 # FactorEQ RTL
 
+This repository contains a standalone SystemVerilog implementation of the
+FactorEQ equality-polynomial generator described in our HASP 2026 paper.
+
+[Read the paper on ACM Digital Library](https://doi.org/10.1145/3857307.3857315)
+
 `factoreq.sv` implements a single equality context with `N` variables and
 `B` variables per factor table. The defaults are `N=24`, `B=5` and the
 255-bit BLS12-381 scalar field. Set `MODULUS` explicitly when changing
@@ -40,4 +45,21 @@ build_dir="$(mktemp -d)"
 verilator --binary --timing --assert --top-module tb_factoreq \
   --Mdir "$build_dir" factoreq_field_mul.sv factoreq.sv tb_factoreq.sv
 "$build_dir/Vtb_factoreq"
+```
+
+## Citation
+
+If you use FactorEQ in your research, please cite the paper.
+
+```bibtex
+@inproceedings{wei2026factoreq,
+  author    = {Wei, Jingren and Teodorescu, Radu},
+  title     = {{FactorEQ}: A Materialization-Free Hardware Architecture for Equality Polynomial Generation in {SumCheck}},
+  booktitle = {Proceedings of the 15th International Workshop on Hardware and Architectural Support for Security and Privacy},
+  year      = {2026},
+  pages     = {71--75},
+  publisher = {Association for Computing Machinery},
+  doi       = {10.1145/3857307.3857315},
+  url       = {https://doi.org/10.1145/3857307.3857315}
+}
 ```
